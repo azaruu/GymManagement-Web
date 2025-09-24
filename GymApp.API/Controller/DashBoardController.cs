@@ -1,6 +1,5 @@
 ﻿using GymApp.Core.Enum;
 using GymApp.Infrastructure.Data;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

@@ -130,7 +130,7 @@ namespace GymApp.Application.Services
                         PlanName = wp.PlanName,
                         Description = wp.Description,
                         PlaneDetails = wp.PlaneDetails,
-                        DurationInDays = wp.DurationInDays,
+                        DurationInDays = wp.DurationInDays
 
 
                     }).ToList(),

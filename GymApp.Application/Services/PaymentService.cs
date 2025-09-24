@@ -2,7 +2,6 @@
 using GymApp.Application.Interface;
 using GymApp.Core.DTO.PaymentDTO;
 using GymApp.Core.Entities;
-
 using GymApp.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -48,17 +47,17 @@ namespace GymApp.Application.Services
 
 
 
-        public async Task<string> UserPaymentProcess(int memberId, decimal amount)
+        public async Task<string> UserPaymentProcess(int Id, decimal amount)
         {
             // 1. Find user/member
-            var member = await _appdbcontext.Members.FirstOrDefaultAsync(m => m.MemberId == memberId);
+            var member = await _appdbcontext.Members.FirstOrDefaultAsync(m => m.MemberId == Id);
             if (member == null)
                 return "Member not found";
             if (amount <= 0) return "Invalid payment amount";
             // 2. Save Payment
             var payment = new Payment
             {
-                MemberId = memberId,
+                MemberId = Id,
                 Amount = amount,
                 Date = DateTime.UtcNow
             };
@@ -66,8 +65,8 @@ namespace GymApp.Application.Services
             await _appdbcontext.payments.AddAsync(payment);
 
             // 3. Upgrade role if User
-            var user = await _appdbcontext.regiseters.FirstOrDefaultAsync(u => u.Id == memberId);
-            if (user != null && user.Role == "User")
+            var user = await _appdbcontext.regiseters.FirstOrDefaultAsync(u => u.Id == Id);
+            if (user != null && user.Role == "user")
             {
                 user.Role = "member";
             }

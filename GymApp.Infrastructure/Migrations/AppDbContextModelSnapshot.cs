@@ -48,6 +48,30 @@ namespace GymApp.Infrastructure.Migrations
                     b.ToTable("attendences");
                 });
 
+            modelBuilder.Entity("GymApp.Core.Entities.Cart", b =>
+                {
+                    b.Property<int>("CartId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CartId"));
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CartId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("carts");
+                });
+
             modelBuilder.Entity("GymApp.Core.Entities.Member", b =>
                 {
                     b.Property<int>("MemberId")
@@ -117,6 +141,33 @@ namespace GymApp.Infrastructure.Migrations
                     b.ToTable("payments");
                 });
 
+            modelBuilder.Entity("GymApp.Core.Entities.ProductModel", b =>
+                {
+                    b.Property<int>("ProductID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductID"));
+
+                    b.Property<string>("Brand")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageFile")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("ProductPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("ProductID");
+
+                    b.ToTable("products");
+                });
+
             modelBuilder.Entity("GymApp.Core.Entities.RegisterModel", b =>
                 {
                     b.Property<int>("Id")
@@ -157,7 +208,6 @@ namespace GymApp.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PlanId"));
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("DurationInDays")
@@ -167,11 +217,9 @@ namespace GymApp.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("PlanName")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PlaneDetails")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("PlanId");
@@ -190,6 +238,17 @@ namespace GymApp.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("member");
+                });
+
+            modelBuilder.Entity("GymApp.Core.Entities.Cart", b =>
+                {
+                    b.HasOne("GymApp.Core.Entities.ProductModel", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("GymApp.Core.Entities.Payment", b =>

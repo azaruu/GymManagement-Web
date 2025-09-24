@@ -1,7 +1,6 @@
 ﻿using GymApp.API.Responses;
 using GymApp.Application.Interface;
 using GymApp.Core.DTO.MemberDTO;
-using GymApp.Core.Entities;
 
 using Microsoft.AspNetCore.Mvc;
 

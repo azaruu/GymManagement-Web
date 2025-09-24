@@ -3,6 +3,7 @@ using GymApp.Core.DTO.AttendenceDto;
 using GymApp.Core.DTO.AttendenceDTO;
 using GymApp.Core.DTO.MemberDTO;
 using GymApp.Core.DTO.PaymentDTO;
+using GymApp.Core.DTO.ProductDTO;
 using GymApp.Core.DTO.WorkOutPlanDTO;
 using GymApp.Core.Entities;
 
@@ -30,6 +31,10 @@ namespace GymApp.Application.Mapping
             CreateMap<Attendence, AttendanceResDto>()
                
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.member.Name));
+
+
+
+            CreateMap<ProductDto, ProductModel>().ReverseMap();
         }
     }
 }

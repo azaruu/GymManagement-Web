@@ -10,10 +10,10 @@ namespace GymApp.Core.Entities
     {
         [Key]
         public int PlanId { get; set; }
-        public string PlanName { get; set; }
-        public string Description { get; set; }
+        public string? PlanName { get; set; }
+        public string? Description { get; set; }
         public int DurationInDays { get; set; }
-        public string PlaneDetails { get; set; }
+        public string? PlaneDetails { get; set; }
 
         public int? MemberId { get; set; }
         [JsonIgnore]

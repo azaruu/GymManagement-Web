@@ -1,12 +1,13 @@
 ﻿    using AutoMapper;
-    using GymApp.Infrastructure.Data;
     using GymApp.Core.DTO.AttendenceDto;
     using GymApp.Core.DTO.AttendenceDTO;
     using GymApp.Core.Entities;
-    using Microsoft.EntityFrameworkCore;
     using GymApp.Application.Interface;
+   using GymApp.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
-    namespace GymApp.Application.Services 
+
+namespace GymApp.Application.Services 
     {
         public class AttendanceService : IAttendance
         {

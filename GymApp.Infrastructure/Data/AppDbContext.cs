@@ -12,6 +12,8 @@ namespace GymApp.Infrastructure.Data
         public DbSet<WorkoutPlan> workoutplans { get; set; }
         public DbSet<Payment> payments { get; set; }
         public DbSet<Attendence> attendences { get; set; }
+        public DbSet<ProductModel> products { get; set; }
+        public DbSet<Cart> carts { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Stripe;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -35,6 +36,18 @@ namespace Gym_MemberShip_App
                     ValidIssuer = builder.Configuration["Jwt:Issuer"],
                     ValidAudience = builder.Configuration["Jwt:Audience"],
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key))
+                };
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        // If no Authorization header, try to get token from "auth" cookie
+                        if (string.IsNullOrEmpty(context.Token))
+                        {
+                            context.Token = context.Request.Cookies["auth"];
+                        }
+                        return Task.CompletedTask;
+                    }
                 };
                 // ✅ No OnMessageReceived override, so it uses Authorization header
             });
@@ -66,6 +79,9 @@ namespace Gym_MemberShip_App
                     { jwtSecurityScheme, Array.Empty<string>() }
                 });
             });
+
+           
+
 
             // 📦 Controllers + JSON options
             builder.Services.AddControllers()
@@ -102,6 +118,11 @@ namespace Gym_MemberShip_App
                 )
             );
 
+            builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
+
+            StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
+
+
             builder.Services.AddAutoMapper(typeof(GymApp.Application.Mapping.MappingProfile).Assembly);
 
             // 🧩 Register custom services
@@ -110,6 +131,9 @@ namespace Gym_MemberShip_App
             builder.Services.AddScoped<IAuthenticationServices, AuthService>();
             builder.Services.AddScoped<IAttendance, AttendanceService>();
             builder.Services.AddScoped<IWorkOutPlan, WorkOutPlan>();
+            builder.Services.AddScoped<IProduct, GymApp.Application.Services.ProductService>();
+            builder.Services.AddScoped<ICartService, CartService>();
+
 
             var app = builder.Build();
 
@@ -124,7 +148,7 @@ namespace Gym_MemberShip_App
             app.UseCors("AllowFrontend"); // ✅ use named policy only
             app.UseAuthentication();
             app.UseAuthorization();
-
+            app.UseStaticFiles();
             app.MapControllers();
 
             app.Run();
